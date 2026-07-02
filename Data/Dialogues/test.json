@@ -1,0 +1,107 @@
+{
+  "start": [
+    {
+      "type": "audio",
+      "track": "res://assets/audio/music/sanctuary_theme.ogg",
+      "action": "play_music",
+      "fade_time": 1.5
+    },
+    {
+      "type": "character",
+      "name": "Eldrin the Guardian",
+      "sprite": "res://assets/sprites/characters/eldrin_neutral.png",
+      "position": "center",
+      "action": "show"
+    },
+    {
+      "type": "text",
+      "speaker": "Eldrin",
+      "text": "Welcome, traveler, to the Eldrin Sanctuary. I have guarded these ancient ruins for centuries."
+    },
+    {
+      "type": "choice",
+      "prompt": "What brings you to these sacred grounds?",
+      "options": [
+        {
+          "text": "I seek the legendary Starstone.",
+          "target": "seek_stone"
+        },
+        {
+          "text": "Just wandering around.",
+          "target": "wandering"
+        }
+      ]
+    }
+  ],
+  "seek_stone": [
+    {
+      "type": "text",
+      "speaker": "Eldrin",
+      "text": "Ah, the Starstone. It was locked away in the forest depths. You will need the Sanctuary Key to reach it."
+    },
+    {
+      "type": "choice",
+      "prompt": "How do I get the Sanctuary Key?",
+      "options": [
+        {
+          "text": "Can I have it?",
+          "target": "ask_key"
+        },
+        {
+          "text": "I will find another way.",
+          "target": "another_way"
+        }
+      ]
+    }
+  ],
+  "ask_key": [
+    {
+      "type": "text",
+      "speaker": "Eldrin",
+      "text": "It is not given lightly, but your heart seems pure. Take this key and tread carefully."
+    },
+    {
+      "type": "action",
+      "command": "add_item",
+      "args": ["sanctuary_key"]
+    },
+    {
+      "type": "audio",
+      "track": "res://assets/audio/sfx/key_pickup.wav",
+      "action": "play_sfx"
+    },
+    {
+      "type": "text",
+      "speaker": "narrator",
+      "text": "You received: Sanctuary Key!"
+    },
+    {
+      "type": "action",
+      "command": "set_flag",
+      "args": ["has_met_eldrin", true]
+    },
+    {
+      "type": "end"
+    }
+  ],
+  "another_way": [
+    {
+      "type": "text",
+      "speaker": "Eldrin",
+      "text": "There are no other ways. But your independence is commendable. Return if you change your mind."
+    },
+    {
+      "type": "end"
+    }
+  ],
+  "wandering": [
+    {
+      "type": "text",
+      "speaker": "Eldrin",
+      "text": "Be cautious then. The forest monsters grow restless as the dark seal weakens."
+    },
+    {
+      "type": "end"
+    }
+  ]
+}

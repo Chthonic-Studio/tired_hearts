@@ -1,0 +1,96 @@
+{
+  "start": [
+    {
+      "type": "text",
+      "speaker": "narrator",
+      "text": "An ancient iron gate blocks the path into the deep, dark Whispering Forest."
+    },
+    {
+      "type": "choice",
+      "prompt": "The gate is locked tight. What will you do?",
+      "options": [
+        {
+          "text": "Use the Sanctuary Key",
+          "condition": "has_item:sanctuary_key",
+          "target": "unlock_gate",
+          "fallback": "missing_key"
+        },
+        {
+          "text": "Inspect the carvings",
+          "target": "inspect_gate"
+        },
+        {
+          "text": "Leave it alone",
+          "target": "leave"
+        }
+      ]
+    }
+  ],
+  "unlock_gate": [
+    {
+      "type": "audio",
+      "track": "res://assets/audio/sfx/gate_creak.wav",
+      "action": "play_sfx"
+    },
+    {
+      "type": "effect",
+      "style": "camera_shake",
+      "duration": 0.6
+    },
+    {
+      "type": "text",
+      "speaker": "narrator",
+      "text": "You insert the heavy brass key. With a deep metallic groan, the gate swings open!"
+    },
+    {
+      "type": "action",
+      "command": "remove_item",
+      "args": ["sanctuary_key"]
+    },
+    {
+      "type": "action",
+      "command": "set_flag",
+      "args": ["forest_gate_unlocked", true]
+    },
+    {
+      "type": "action",
+      "command": "trigger_transition",
+      "args": ["res://scenes/whispering_forest.tscn"]
+    }
+  ],
+  "missing_key": [
+    {
+      "type": "effect",
+      "style": "screen_flash",
+      "duration": 0.2
+    },
+    {
+      "type": "text",
+      "speaker": "narrator",
+      "text": "You don't have the key! You need to ask Eldrin the Sanctuary Guardian for permission."
+    },
+    {
+      "type": "end"
+    }
+  ],
+  "inspect_gate": [
+    {
+      "type": "text",
+      "speaker": "narrator",
+      "text": "The iron bars are covered in ancient runes. One reads: 'Only the key of sanctuary can pass through the forest shadow.'"
+    },
+    {
+      "type": "end"
+    }
+  ],
+  "leave": [
+    {
+      "type": "text",
+      "speaker": "narrator",
+      "text": "You decide to step away from the gate."
+    },
+    {
+      "type": "end"
+    }
+  ]
+}

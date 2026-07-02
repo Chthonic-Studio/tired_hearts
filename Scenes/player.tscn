@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dp6bshmxv7lna"]
+
+[ext_resource type="Script" uid="uid://c5ybegvlpkjiw" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://b343uia510kpc" path="res://icon.svg" id="2_6t5aa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgqql"]
+atlas = ExtResource("2_6t5aa")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_anim"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vgqql")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"walk_down",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_collide"]
+size = Vector2(16, 16)
+
+[node name="Player" type="CharacterBody2D" unique_id=2143990673]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_cvnsp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=603942107]
+sprite_frames = SubResource("SpriteFrames_anim")
+animation = &"idle_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1880166964]
+shape = SubResource("RectangleShape2D_collide")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=734412256]
+target_position = Vector2(0, 24)
+collision_mask = 4
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="InteractionPrompt" type="Label" parent="." unique_id=1468857153]
+offset_left = -40.0
+offset_top = -32.0
+offset_right = 40.0
+offset_bottom = -9.0
+theme_override_font_sizes/font_size = 11
+text = "Interact [E]"
+horizontal_alignment = 1
+vertical_alignment = 1
